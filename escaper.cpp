@@ -50,11 +50,19 @@ map_escaper<CH>::map_escaper(std::initializer_list<pair_t> il)
   {};
 
 
-/*
-
 template <typename CH>
-map_escaper<CH>::
- */
+json_escaper<CH>::json_escaper()
+  : map_escaper<CH>{{'\"', R"(\")"},
+                    {'\\', R"(\\)"},
+                    {'\n', R"(\n)"},
+                    {'\r', R"(\r)"},
+                    {'\t', R"(\t)"},
+                    {'\b', R"(\b)"},
+                    {'\f', R"(\f)"},
+                    {'\\', R"(\\)"},
+                    {'/',  R"(\/)"} // optional
+                   }
+  {};
 
 
 #endif

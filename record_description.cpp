@@ -1,0 +1,4 @@
+#ifndef RECORD_DESCRIPTION_CPP
+#define RECORD_DESCRIPTION_CPP
+
+#endif

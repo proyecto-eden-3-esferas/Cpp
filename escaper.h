@@ -9,19 +9,20 @@
         This approach includes substituting "\c" for a character "c"
     NOTE:
     (!) Objects of class escaper<> and its child map_escaper<> do not contain a string
+    TODO
+    [ ] Conversion of space characters (\n, and so on) by json_escaper is not well understood
  */
 #include <initializer_list>
 #include <iostream>
 #include <map>
 #include <string>
-#include <string_view>
 #include <utility>
+
 
 template <typename CH = char>
 class escaper {
 public:
   typedef std::basic_string<     CH> string_t;
-  typedef std::basic_string_view<CH> string_view_t;
   virtual void     escape(const string_t& in, string_t & out) const = 0;
   virtual string_t escape(const string_t& in) const;
 };
@@ -31,7 +32,6 @@ class map_escaper : public escaper<CH> {
 public:
   typedef map_escaper<CH> map_escaper_t;
   typedef std::basic_string<     CH> string_t;
-  typedef std::basic_string_view<CH> string_view_t;
   typedef std::pair<CH,string_t> pair_t;
   typedef std::basic_ostream<CH> ostream_t;
   //
@@ -69,7 +69,6 @@ Required Escapes
 • Backspace → \b
 • Form feed → \f
 • Other control characters (U+0000 to U+001F) → \u00XX (4-digit hex code)
-
 Optional Escapes
 • Forward slash (/) → \/ (optional, sometimes used to avoid </script> issues in HTML)
 • Other Unicode characters → \uXXXX (not required in valid UTF-8 JSON, though supported)
@@ -78,7 +77,7 @@ Optional Escapes
 template <typename CH = char>
 class json_escaper : public map_escaper<CH> {
 public:
-  json_escaper() {/*map_escaper<char>:: add('\'', "\'\'");*/};
+  json_escaper();
 };
 
 template <typename CH = char>

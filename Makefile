@@ -204,6 +204,7 @@ CouchDB.debug.test: CouchDB.test.cpp CouchDB.cpp CouchDB.h $(INET_CONNECTION_SRC
 
 SQLITE_SRC= SQLDataBase.h SQLite.h SQLite.cpp
 SQLite.test: SQLite.test.cpp $(SQLITE_SRC)
+	g++ -std=c++23         $<  -o $@
 
 
 
@@ -327,7 +328,7 @@ filestring.test: filestring.test.cpp $(FILESTRING_SRC)
 zero_filestring_handler.test: zero_filestring_handler.test.cpp zero_filestring_handler.h zero_filestring_handler.cpp
 	g++ -std=c++23  $<  -o $@
 
-RECORD_DESCRIPTION_SRC = record_description.h record_description.cpp
+RECORD_DESCRIPTION_SRC = record_description.h record_description.cpp $(ESCAPER_SRC)
 record_description.test: record_description.test.cpp $(RECORD_DESCRIPTION_SRC)
 	g++ -std=c++23  $<  -o $@
 
