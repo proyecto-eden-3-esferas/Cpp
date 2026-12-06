@@ -331,6 +331,9 @@ zero_filestring_handler.test: zero_filestring_handler.test.cpp zero_filestring_h
 RECORD_DESCRIPTION_SRC = record_description.h record_description.cpp $(ESCAPER_SRC)
 record_description.test: record_description.test.cpp $(RECORD_DESCRIPTION_SRC)
 	g++ -std=c++23  $<  -o $@
+SQL_SRC = SQL.h $(RECORD_DESCRIPTION_SRC)
+SQL.test: SQL.test.cpp $(SQL_SRC)
+	g++ -std=c++23  $<  -o $@
 
 
 

@@ -1,11 +1,19 @@
 #ifndef RECORD_DESCRIPTION_H
 #define RECORD_DESCRIPTION_H
 
+/* This hierarchy of classes stores relational-like database records/mini-docs
+ * so as:
+   - the better to validate them
+   - to output them as an SQL::INSERT statement
+   - to store them and to convert them to other formats
+ */
+
 #include <fstream>
 #include <iostream>
 #include <string>
 #include <string_view>
 #include <map>
+#include <memory>
 #include <optional>
 #include <utility>
 #include <variant>
@@ -13,12 +21,6 @@
 
 #include "escaper.h"
 
-/* This hierarchy of classes stores relational-like database records/mini-docs
- * so as:
-   - the better to validate them
-   - to output them as an INSERT statement
-   - to store them and to convert them to other formats
- */
 
 /* class simple_field_description<INT,FLOAT>
  - stores the 'quote_char', and
@@ -34,13 +36,21 @@ template <typename   INT = signed int,
 class simple_field_description {
 public:
   typedef std::string string_t;
+  typedef std::pair<char,string_t> pair_t;
   typedef std::variant<std::nullptr_t, string_t, INT, FLOAT, bool> variant_t;
   typedef std::optional<variant_t> record_t;
+  typedef map_escaper<char> map_escaper_t;
   // Non-static members:
   char quote_char;
+  std::unique_ptr<map_escaper_t> map_escaper_ptr;
+  //
   struct extractor_visitor;
   // Constructor(s):
-  simple_field_description(char q = '\'') : quote_char(q) {};
+  simple_field_description(char q = '\'') : quote_char(q), map_escaper_ptr(new map_escaper_t()) {};
+  simple_field_description(char q, std::initializer_list<pair_t> il)
+  : quote_char(q),
+    map_escaper_ptr(new map_escaper_t(il))
+    {};
 };
 
 template <typename   INT, typename FLOAT>
@@ -56,8 +66,9 @@ struct simple_field_description<INT,FLOAT>::extractor_visitor {
   extractor_visitor(std::ostream & o = std::cout, char q = '\'') : out(o), quote_char(q) {};
 };
 
+
 /* Class field_description<MAP>
-   is good for describing a relational database table/relation.
+   is good for describing a relational database table/relation's column.
  * Enumeration field_description<MAP>::type
  * NOTE: the first element is NIL instead of NULL,
    which is a reserved C++ word,
@@ -82,8 +93,9 @@ public:
   field_description(char q = '\'') : simple_field_description<I,F>(q) {};
 };
 
+
 /* Class record_description<I,F>
- * uses its parent (field_description<I,F>)
+   uses its parent (field_description<I,F>)
    - again to store 'quote_char',
    - to use its enum class's ('type' and 'constraint'), and
    - to use ancestor typedef's of variants ('variant_t' and 'record_t')
@@ -104,10 +116,13 @@ public:
   record_description(char q = '\'') : field_description<I,F>(q) {};
 };
 
+
 /* Class record_layout<I,F,MAP>
- * produces the offset of each field in a record.
+   produces the offset of each field in a record.
  * TODO
- * [ ] Develop ways of initializing its map member variables on construction
+   [ ] Develop ways of initializing its map member variables on construction
+   [ ] Implement as yet pure virtual record_layout<>::get_offset(FIELDNAME);
+   [ ] Implement as yet pure virtual record_layout<>::get_offset(INDEX);
  */
 template <typename I = signed int,
           typename F = float>
@@ -122,6 +137,7 @@ protected:
   virtual void update_offsets()                         = 0;
 public:
   virtual off_t get_offset(std::string_view name) const = 0;
+  virtual off_t get_offset(std::size_t       idx) const = 0;
   // Constructor(s) and destructor:
   record_layout(char q = '\'') : record_description<I,F>(q) {};
 };

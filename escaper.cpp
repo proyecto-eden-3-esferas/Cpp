@@ -11,9 +11,8 @@ std::basic_string<CH> escaper<CH>::escape(const string_t& in) const {
 
 
 template <typename CH>
-map_escaper<CH> & map_escaper<CH>::add(CH c, const string_t& s) {
+void map_escaper<CH>::add(CH c, const string_t& s) {
   ch_to_str.insert({c,s});
-  return *this;
 };
 
 template <typename CH>
@@ -26,6 +25,7 @@ void map_escaper<CH>::escape(const string_t& in, string_t & out) const {
       out += c;
   }
 };
+
 template <typename CH>
 std::basic_string<CH> map_escaper<CH>::escape(const string_t& in) const {
   string_t res;
@@ -48,21 +48,5 @@ template <typename CH>
 map_escaper<CH>::map_escaper(std::initializer_list<pair_t> il)
   : ch_to_str(il.begin(), il.end())
   {};
-
-
-template <typename CH>
-json_escaper<CH>::json_escaper()
-  : map_escaper<CH>{{'\"', R"(\")"},
-                    {'\\', R"(\\)"},
-                    {'\n', R"(\n)"},
-                    {'\r', R"(\r)"},
-                    {'\t', R"(\t)"},
-                    {'\b', R"(\b)"},
-                    {'\f', R"(\f)"},
-                    {'\\', R"(\\)"},
-                    {'/',  R"(\/)"} // optional
-                   }
-  {};
-
 
 #endif
