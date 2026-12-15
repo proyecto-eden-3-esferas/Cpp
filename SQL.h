@@ -5,4 +5,7 @@
 #include "record_description.h"
 #endif
 
+/* field_description::linked_to_table() : * SQL_table<>
+ */
+
 #endif

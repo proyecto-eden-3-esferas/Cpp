@@ -10,9 +10,10 @@
  * A standalone_table<INT,FLOAT> class (as an array of records) should enforce constraints:
    - uniqueness
    - not-null-ness
+   - types
  * A SQL_table<INT,FLOAT> class should enforce constraint:
    - foreign keys
- * and should keep a simple or compound
+   and should keep a simple or compound
    - primary key
  * it should delete non-SQL inserters
  */

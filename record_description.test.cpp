@@ -8,21 +8,21 @@
 
 typedef signed int int_t;
 typedef      float float_t;
-typedef simple_field_description<int_t,float_t> simple_field_description_t;
+typedef field_description<int_t,float_t> field_description_t;
 
-simple_field_description_t srd0;
-typedef typename simple_field_description_t::extractor_visitor simple_extractor_visitor;
+field_description_t srd0("aNAME");
+typedef typename field_description_t::extractor_visitor extractor_visitor;
 
 #include <iostream>
 using namespace std;
 
 int main() {
 
-  /* Define a visitor to print a simple_field_description::variant_t.
+  /* Define a visitor to print a field_description::variant_t.
    * Then print it.
    */
-  simple_extractor_visitor sev0;
-  simple_field_description_t::variant_t sv0("Hello!");
+  extractor_visitor sev0;
+  field_description_t::variant_t sv0("Hello!");
 
   std::visit(sev0, sv0);
 
