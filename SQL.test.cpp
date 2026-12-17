@@ -36,5 +36,24 @@ public:
 
 int main() {
 
+  MySQL_database MyFarmingDB("farming");
+
+  MyFarmingDB.create(std::cout);
+  MyFarmingDB.open(std::cout);
+
+  std::cout << std::endl;
+
+  MyFarmingDB.suspend_constraints(std::cout);
+
+  std::cout << std::endl;
+
+  MyFarmingDB.restore_constraints(std::cout);
+
+  std::cout << std::endl;
+
+  MyFarmingDB.drop(std::cout);
+
+  std::cout << std::endl;
+
   return 0;
 }

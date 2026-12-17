@@ -331,7 +331,7 @@ zero_filestring_handler.test: zero_filestring_handler.test.cpp zero_filestring_h
 RECORD_DESCRIPTION_SRC = record_description.h record_description.cpp $(ESCAPER_SRC)
 record_description.test: record_description.test.cpp $(RECORD_DESCRIPTION_SRC)
 	g++ -std=c++23  $<  -o $@
-SQL_SRC = SQL.h $(RECORD_DESCRIPTION_SRC)
+SQL_SRC = SQL.h $(RECORD_DESCRIPTION_SRC) $(TUPLE_ITERATION_SRC)
 SQL.test: SQL.test.cpp $(SQL_SRC)
 	g++ -std=c++23  $<  -o $@
 MAPPED_FIELD_DESCRIPTION_SRC = mapped_field_description.h mapped_field_description.cpp $(RECORD_DESCRIPTION_SRC)
@@ -339,7 +339,7 @@ mapped_field_description.test: mapped_field_description.test.cpp $(MAPPED_FIELD_
 	g++ -std=c++23  $<  -o $@
 
 
-TUPLE_ITERATION_SRC = tuple_iteration.h
+TUPLE_ITERATION_SRC = tuple_iteration.h $(ESCAPER_SRC)
 tuple_iteration.test: tuple_iteration.test.cpp $(TUPLE_ITERATION_SRC)
 	g++ -std=c++23  $<  -o $@
 INDEXED_TABLE_SRC = indexed_table.h indexed_table.cpp $(RECORD_DESCRIPTION_SRC)
