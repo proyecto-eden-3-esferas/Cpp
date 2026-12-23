@@ -342,7 +342,7 @@ mapped_field_description.test: mapped_field_description.test.cpp $(MAPPED_FIELD_
 TUPLE_ITERATION_SRC = tuple_iteration.h $(ESCAPER_SRC)
 tuple_iteration.test: tuple_iteration.test.cpp $(TUPLE_ITERATION_SRC)
 	g++ -std=c++23  $<  -o $@
-INDEXED_TABLE_SRC = indexed_table.h indexed_table.cpp $(RECORD_DESCRIPTION_SRC)
+INDEXED_TABLE_SRC = indexed_table.h indexed_table.cpp $(RECORD_DESCRIPTION_SRC) $(TUPLE_ITERATION_SRC)
 indexed_table.test: indexed_table.test.cpp $(INDEXED_TABLE_SRC)
 	g++ -std=c++23  $<  -o $@
 

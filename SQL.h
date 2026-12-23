@@ -1,6 +1,7 @@
 #ifndef SQL_H
 #define SQL_H
 
+// For printing std::tuples<ARGS...>'s:
 #ifndef TUPLE_ITERATION_H
 #include "tuple_iteration.h"
 #endif

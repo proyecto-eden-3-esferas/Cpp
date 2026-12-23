@@ -4,11 +4,6 @@
  * as a std::map or std::unordered_map from a key to a tuple
  */
 
-#include <initializer_list>
-#include <iostream>
-#include <string>
-#include <tuple>
-#include <vector>
 
 
 #ifndef INDEXED_TABLE_H
@@ -17,12 +12,13 @@
 
 
 #include <iostream>
+#include <string>
 using namespace std;
 
 int main() {
 
-  indexed_table<int,std::string, float> isftable0({"anInt", "aString", "aFloat"});
-  indexed_table<int,std::string, float> isftable1({"anInt", "aString", "aFloat"},
+  indexed_table<int,std::string, float> isftable0("table0", {"theInt", "theString", "theFloat"});
+  indexed_table<int,std::string, float> isftable1("table1", { "anInt",   "aString",   "aFloat"},
                                                   {{9,"nine", 8.99}, {10, "ten", 9.99}}
                                                  );
   cout << "indexed_table<int,std::string, float> has arity: " << indexed_table<int,std::string, float>::arity << endl;
