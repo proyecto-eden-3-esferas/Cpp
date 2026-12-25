@@ -25,6 +25,8 @@
    as tuples / records are stored in an indexable container (std::vector)
  * NOTE: A table column automatically enforces not-nullness
          if its type is T and not std::optional<T>
+ * WARNING: The float and integer types have no defaults
+            as they are the first template parameters.
  * TODO
    [ ] write/code print_as_INSERT(std::ostream& o, std::string_view tablename)
    [ ] accept/refuse NULL values
@@ -41,7 +43,9 @@
        What about one        big std::map<FIELDNAME, std::map<HASHEDVALUE,INDEX>?
        What about calling the latter 'indeces'?
  */
-template <typename... ARGS>
+template <typename FLOAT,
+          typename INT,
+          typename... ARGS>
 class indexed_table {
 public:
   typedef unsigned int index_t;
@@ -52,6 +56,7 @@ public:
   static constexpr std::size_t arity = sizeof... (ARGS); // number of columns
 
   const string_t name;
+  PrintSQLFunctional<FLOAT,INT> myPrintSQLFunctional;
   std::vector<tuple_t> indexed_vector;
   std::array<string_t, sizeof... (ARGS)>   colnames;
 

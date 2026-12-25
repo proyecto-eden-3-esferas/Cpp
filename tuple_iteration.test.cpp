@@ -11,10 +11,15 @@
 #ifndef TUPLE_ITERATION_H
 #include "tuple_iteration.h"
 #endif
+typedef float    float_t;
+typedef long int   int_t;
+typedef PrintFunctionalStateful<float_t,int_t> PrintFunctionalStateful_t;
+typedef PrintSQLFunctional<float_t,int_t> PrintSQLFunctional_t;
 
 #ifndef DONT_PRINT_FOLD
 #define PRINT_FOLD
 #endif
+
 
 /* ***:
  * TODO
@@ -46,33 +51,34 @@ print(std::tuple<Tp...>& t)
 
 
 
-std::tuple<int, std::string, float>                              myt0(3,   "John's affairs", 3.1415);
-std::tuple<bool,std::string, float, std::optional<std::string> > myt1(true,"John's affairs", 3.1415, "something");
-std::tuple<int, std::string, float, std::optional<std::string> > myt2(3,   "John's affairs", 3.1415, std::nullopt);
+std::tuple<int_t, std::string, float_t>                              myt0(3,   "John's affairs", 3.1415);
+std::tuple<bool,std::string, float_t, std::optional<std::string> > myt1(true,"John's affairs", 3.1415, "something");
+std::tuple<int_t, std::string, float_t, std::optional<std::string> > myt2(3,   "John's affairs", 3.1415, std::nullopt);
 
 using namespace std;
+
 
 int main() {
 
 
   cout << "Test print_tuple(TUPLE,FUNCTIONAL) on \'myt0\', \'myt1\' and \'myt2\':\n";
-  PrintFunctionalStateful pf(std::cout);
-  print_tuple<0, PrintFunctionalStateful, int, std::string, float>(myt0,pf);
+  PrintFunctionalStateful_t pf(std::cout);
+  print_tuple<0, PrintFunctionalStateful_t, int_t, std::string, float_t>(myt0,pf);
   cout << std::endl;
   print_tuple(myt0,pf);
   cout << std::endl;
-  print_tuple<0, PrintFunctionalStateful, bool,std::string, float>(myt1,pf);
+  print_tuple<0, PrintFunctionalStateful_t, bool,std::string, float_t>(myt1,pf);
   cout << std::endl;
-  print_tuple<0, PrintFunctionalStateful, int, std::string, float>(myt2,pf);
+  print_tuple<0, PrintFunctionalStateful_t, int_t, std::string, float_t>(myt2,pf);
   cout << "\n\n";
 
   cout << "Test print_tuple(TUPLE,SQL_FUNCT)  on \'myt0\', \'myt1\' and \'myt2\':\n";
-  PrintSQLFunctional psqlf('\'');
-  print_tuple<0, PrintSQLFunctional, int, std::string, float>(myt0,psqlf,std::cout);
+  PrintSQLFunctional_t psqlf('\'');
+  print_tuple<0, PrintSQLFunctional_t, int_t, std::string, float_t>(myt0,psqlf,std::cout);
   cout << std::endl;
-  print_tuple<0, PrintSQLFunctional, bool,std::string, float>(myt1,psqlf,std::cout);
+  print_tuple<0, PrintSQLFunctional_t, bool,std::string, float_t>(myt1,psqlf,std::cout);
   cout << std::endl;
-  print_tuple<0, PrintSQLFunctional, int, std::string, float>(myt2,psqlf,std::cout);
+  print_tuple<0, PrintSQLFunctional_t, int_t, std::string, float_t>(myt2,psqlf,std::cout);
   cout << "\n\n";
 
 
